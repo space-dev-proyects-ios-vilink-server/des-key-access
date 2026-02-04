@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Login LykaiOS</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --card: #ffffff;
+            --text: #000000;
+            --text2: #8e8e93;
+            --blue: #007aff;
+            --green: #34c759;
+            --purple: #af52de;
+            --red: #ff3b30;
+            --orange: #ff9500;
+            --border: #c7c7cc;
+            --shadow: rgba(0,0,0,0.1);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #000000;
+                --card: #1c1c1e;
+                --text: #ffffff;
+                --text2: #98989d;
+                --blue: #0a84ff;
+                --green: #30d158;
+                --purple: #bf5af2;
+                --red: #ff453a;
+                --orange: #ff9f0a;
+                --border: #38383a;
+                --shadow: rgba(255,255,255,0.1);
+            }
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 0.5px solid var(--border);
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+        .card-top {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-top::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+        .name {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .company {
+            font-size: 15px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        .form-container {
+            padding: 28px 24px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text2);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text2);
+            font-size: 18px;
+        }
+        input {
+            width: 100%;
+            padding: 16px 16px 16px 48px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            background: var(--card);
+            color: var(--text);
+            font-size: 16px;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px rgba(0,122,255,0.1);
+        }
+        input:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn-access {
+            background: linear-gradient(135deg, var(--green), #28a745);
+            color: white;
+            box-shadow: 0 6px 16px rgba(52,199,89,0.4);
+            margin-bottom: 12px;
+        }
+        .btn-admin {
+            background: linear-gradient(135deg, var(--orange), #ff6b00);
+            color: white;
+            box-shadow: 0 6px 16px rgba(255,149,0,0.4);
+        }
+        .status-message {
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .status-message.error {
+            background: rgba(255,59,48,0.1);
+            color: var(--red);
+            border: 1px solid var(--red);
+            display: flex;
+        }
+        .status-message.success {
+            background: rgba(52,199,89,0.1);
+            color: var(--green);
+            border: 1px solid var(--green);
+            display: flex;
+        }
+        .status-message.warning {
+            background: rgba(255,149,0,0.1);
+            color: var(--orange);
+            border: 1px solid var(--orange);
+            display: flex;
+        }
+        .timer {
+            font-size: 32px;
+            font-weight: 800;
+            margin: 8px 0;
+            font-variant-numeric: tabular-nums;
+        }
+        .footer {
+            padding: 20px 24px;
+            border-top: 0.5px solid var(--border);
+            text-align: center;
+        }
+        .footer-text {
+            font-size: 12px;
+            color: var(--text2);
+            line-height: 1.5;
+        }
+        .footer-link {
+            color: var(--blue);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .attempts {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+        .attempt-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border);
+            transition: all 0.3s;
+        }
+        .attempt-dot.failed {
+            background: var(--red);
+            animation: shake 0.4s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-top">
+                <div class="icon"><i class="fas fa-lock"></i></div>
+                <div class="name">LykaiOS</div>
+                <div class="company">Sistema de Validación Autorizada</div>
+            </div>
+            
+            <div class="form-container">
+                <div class="input-group">
+                    <div class="input-label">
+                        <i class="fas fa-key"></i>
+                        Key de Acceso
+                    </div>
+                    <div class="input-wrapper">
+                        <i class="fas fa-fingerprint input-icon"></i>
+                        <input type="text" id="keyInput" placeholder="Ingrese su key de 16 caracteres" maxlength="16" autocomplete="off">
+                    </div>
+                    <div class="attempts">
+                        <div class="attempt-dot" id="attempt1"></div>
+                        <div class="attempt-dot" id="attempt2"></div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-access" id="btnAccess" onclick="validateKey()">
+                    <i class="fas fa-unlock-alt"></i> Validar Acceso
+                </button>
+                
+                <button class="btn btn-admin" onclick="showAdminPrompt()">
+                    <i class="fas fa-user-shield"></i> Llave ADM
+                </button>
+                
+                <div class="status-message" id="statusMessage"></div>
+            </div>
+            
+            <div class="footer">
+                <div class="footer-text">
+                    Desarrollado por <span class="footer-link">JEXE</span><br>
+                    v3.0.0
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('gesturestart', e => e.preventDefault());
+        
+        const ADMIN_KEY = 'jexeadm441122';
+        
+        function isValidKeyFormat(key) {
+            if(key.length !== 16) return false;
+            
+            const numbers = key.match(/[0-9]/g) || [];
+            const upperCase = key.match(/[A-Z]/g) || [];
+            const lowerCase = key.match(/[a-z]/g) || [];
+            const special = key.match(/[@&$?]/g) || [];
+            
+            return numbers.length === 4 && 
+                   upperCase.length === 4 && 
+                   lowerCase.length === 4 && 
+                   special.length === 4;
+        }
+        
+        function showMessage(type, message, icon = '') {
+            const msgEl = document.getElementById('statusMessage');
+            msgEl.className = `status-message ${type}`;
+            msgEl.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+            msgEl.style.display = 'flex';
+        }
+        
+        function hideMessage() {
+            document.getElementById('statusMessage').style.display = 'none';
+        }
+        
+        function markAttempt(attemptNum) {
+            document.getElementById(`attempt${attemptNum}`).classList.add('failed');
+        }
+        
+        function resetAttempts() {
+            document.getElementById('attempt1').classList.remove('failed');
+            document.getElementById('attempt2').classList.remove('failed');
+        }
+        
+        function lockAccess(duration, reason) {
+            const unlockTime = Date.now() + duration;
+            localStorage.setItem('lockUntil', unlockTime);
+            localStorage.setItem('lockReason', reason);
+            startLockTimer();
+        }
+        
+        function startLockTimer() {
+            const lockUntil = parseInt(localStorage.getItem('lockUntil') || '0');
+            const lockReason = localStorage.getItem('lockReason') || 'Bloqueado';
+            
+            if(lockUntil > Date.now()) {
+                const updateTimer = () => {
+                    const remaining = lockUntil - Date.now();
+                    
+                    if(remaining <= 0) {
+                        unlockAccess();
+                        return;
+                    }
+                    
+                    const minutes = Math.floor(remaining / 60000);
+                    const seconds = Math.floor((remaining % 60000) / 1000);
+                    const hours = Math.floor(minutes / 60);
+                    const days = Math.floor(hours / 24);
+                    
+                    let timeStr = '';
+                    if(days > 0) timeStr = `${days}d ${hours % 24}h`;
+                    else if(hours > 0) timeStr = `${hours}h ${minutes % 60}m`;
+                    else if(minutes > 0) timeStr = `${minutes}m ${seconds}s`;
+                    else timeStr = `${seconds}s`;
+                    
+                    showMessage('error', `<div>${lockReason}<div class="timer">${timeStr}</div></div>`, 'fa-ban');
+                    
+                    document.getElementById('keyInput').disabled = true;
+                    document.getElementById('btnAccess').disabled = true;
+                };
+                
+                updateTimer();
+                const interval = setInterval(() => {
+                    updateTimer();
+                    if(lockUntil <= Date.now()) clearInterval(interval);
+                }, 1000);
+            }
+        }
+        
+        function unlockAccess() {
+            localStorage.removeItem('lockUntil');
+            localStorage.removeItem('lockReason');
+            localStorage.removeItem('failedAttempts');
+            document.getElementById('keyInput').disabled = false;
+            document.getElementById('btnAccess').disabled = false;
+            hideMessage();
+            resetAttempts();
+        }
+        
+        function validateKey() {
+            const key = document.getElementById('keyInput').value.trim();
+            
+            if(!key) {
+                showMessage('warning', 'Por favor ingrese una key', 'fa-exclamation-triangle');
+                return;
+            }
+            
+            if(isValidKeyFormat(key)) {
+                showMessage('success', '¡Acceso concedido! Redirigiendo...', 'fa-check-circle');
+                resetAttempts();
+                localStorage.removeItem('failedAttempts');
+                
+                setTimeout(() => {
+                    window.location.href = 'freefire://';
+                }, 1500);
+            } else {
+                const attempts = parseInt(localStorage.getItem('failedAttempts') || '0') + 1;
+                localStorage.setItem('failedAttempts', attempts);
+                markAttempt(attempts);
+                
+                if(attempts === 1) {
+                    showMessage('error', 'Key inválida. Quedan 1 intento antes del bloqueo.', 'fa-times-circle');
+                } else if(attempts === 2) {
+                    showMessage('error', 'Key inválida. Bloqueado por 60 segundos.', 'fa-lock');
+                    lockAccess(60000, 'Bloqueado por intentos fallidos');
+                } else {
+                    showMessage('error', 'Bloqueado por 24 horas.', 'fa-ban');
+                    lockAccess(86400000, 'Bloqueado por 24 horas');
+                }
+            }
+            
+            document.getElementById('keyInput').value = '';
+        }
+        
+        function showAdminPrompt() {
+            const adminInput = prompt('Ingrese la Llave ADM:');
+            
+            if(adminInput === ADMIN_KEY) {
+                unlockAccess();
+                showMessage('success', '¡Bloqueo removido con llave ADM!', 'fa-user-shield');
+                setTimeout(hideMessage, 3000);
+            } else if(adminInput !== null) {
+                showMessage('error', 'Llave ADM incorrecta', 'fa-times-circle');
+            }
+        }
+        
+        document.getElementById('keyInput').addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') validateKey();
+        });
+        
+        // Verificar si hay bloqueo activo
+        startLockTimer();
+    </script>
+</body>
+</html>
